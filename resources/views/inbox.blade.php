@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{{ asset('assets/octomake-mark.svg') }}" type="image/svg+xml">
 <title>Octomake leads</title>
 <style>
   :root{--bg:#0a101e;--card:#111a2c;--line:#25324d;--ink:#e9eff8;--muted:#a3b3ca;--orange:#f97316;--green:#4ade80;--red:#f87171}
   *{box-sizing:border-box}
   body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
   header{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line);background:var(--card)}
-  h1{margin:0;font-size:1.1rem}
+  h1{margin:0;font-size:1.1rem;display:flex;align-items:center;gap:.55rem}
+  h1 img{width:28px;height:28px}
   nav{display:flex;gap:.4rem;flex-wrap:wrap}
   nav a,button,header button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.35rem .8rem;text-decoration:none;font:inherit;cursor:pointer}
   nav a.on{background:var(--orange);border-color:var(--orange);color:#1a0f05;font-weight:700}
@@ -26,7 +28,7 @@
 </head>
 <body>
 <header>
-  <h1>Incoming leads</h1>
+  <h1><img src="{{ asset('assets/octomake-mark-reverse.svg') }}" alt=""> Incoming leads</h1>
   <nav>
     <a class="{{ $filter === 'all' ? 'on' : '' }}" href="{{ route('inbox') }}">All ({{ $counts['all'] }})</a>
     <a class="{{ $filter === 'leads' ? 'on' : '' }}" href="{{ route('inbox', ['f' => 'leads']) }}">Leads ({{ $counts['leads'] }})</a>
