@@ -1,17 +1,16 @@
 # Octomake landing
 
-Laravel + SQLite. Arabic/English landing, quote form saved locally.
+Laravel + SQLite. Quote form saves into `database/database.sqlite`.
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
 php artisan migrate
 php artisan serve
 ```
 
 - Site: http://127.0.0.1:8000
-- Leads inbox: http://127.0.0.1:8000/inbox?k=YOUR_INBOX_KEY
+- Inbox: http://127.0.0.1:8000/inbox
 
-Set `INBOX_KEY` in `.env`. Do not commit `.env` or `env`.
+Set `INBOX_PASSWORD` in `.env`. Logs: `storage/logs/laravel.log`.

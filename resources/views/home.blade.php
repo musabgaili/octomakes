@@ -34,10 +34,10 @@
 
 <!-- JSON-LD -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Octomake","alternateName":"أوكتوميك",
+{"@@context":"https://schema.org","@@type":"Organization","name":"Octomake","alternateName":"أوكتوميك",
 "url":"https://octomakes.com/","email":"info@octomakes.com",
 "description":"Saudi manufacturer of laser cutting machines and the Laserburn cloud control platform.",
-"address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}
+"address":{"@@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}
 </script>
 
 <style>
@@ -211,7 +211,7 @@ html[lang="ar"] *{letter-spacing:0 !important;text-transform:none !important;}
 .lang-btn{width:auto;padding-inline:.75rem;font-weight:700;font-size:.82rem;color:var(--navy);}
 [data-theme="dark"] .lang-btn{color:var(--blue);}
 
-@media(max-width:380px){
+@@media(max-width:380px){
   .hdr-in{gap:.5rem;}
   .icon-btn{width:38px;height:38px;min-width:38px;}
   .lang-btn{padding-inline:.55rem;}
@@ -243,9 +243,9 @@ html[lang="ar"] *{letter-spacing:0 !important;text-transform:none !important;}
 .mobile a.mob-cta{margin:.85rem var(--gutter) 1.1rem;padding:.85rem 1.2rem;border:0;
   text-align:center;border-radius:999px;background:var(--orange-btn);color:#fff;font-weight:700;}
 [data-theme="dark"] .mobile a.mob-cta{color:#1A0F05;}
-@media(prefers-reduced-motion:reduce){.mobile{transition:none;}}
+@@media(prefers-reduced-motion:reduce){.mobile{transition:none;}}
 
-@media(min-width:900px){
+@@media(min-width:900px){
   .hdr-in{grid-template-columns:auto 1fr auto;height:68px;gap:1rem;}
   .nav{display:flex;}
   .burger{display:none;}
@@ -262,7 +262,7 @@ html[lang="ar"] *{letter-spacing:0 !important;text-transform:none !important;}
     radial-gradient(70% 60% at 5% 100%, var(--hero-glow-2), transparent 70%),
     var(--bg);}
 .hero-grid{display:grid;gap:clamp(2rem,5vw,3.5rem);align-items:center;}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;}}
+@@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;}}
 
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
   color:var(--orange-text);background:var(--orange-soft);padding:.42rem .9rem;border-radius:999px;
@@ -291,7 +291,7 @@ h1 em{font-style:normal;color:var(--orange-text);}
   animation:bladeIn .7s cubic-bezier(.2,.75,.3,1) forwards;}
 .mark-stage .mark .blade-b > path{animation-delay:.15s;}
 .mark-stage .mark .blade-a > path{animation-delay:.35s;}
-@keyframes bladeIn{
+@@keyframes bladeIn{
   from{opacity:0;transform:scale(.82) rotate(-16deg);}
   to{opacity:1;transform:none;}
 }
@@ -299,10 +299,10 @@ h1 em{font-style:normal;color:var(--orange-text);}
 .sweep{position:absolute;inset-block:0;inset-inline-start:-30%;width:34%;
   background:linear-gradient(100deg,transparent, var(--sweep), transparent);
   filter:blur(10px);animation:sweep 2.8s ease-out 1.1s 1 both;pointer-events:none;}
-@keyframes sweep{0%{inset-inline-start:-32%;opacity:0}
+@@keyframes sweep{0%{inset-inline-start:-32%;opacity:0}
   20%{opacity:.9}80%{opacity:.45}100%{inset-inline-start:106%;opacity:0}}
 
-@media(prefers-reduced-motion:reduce){
+@@media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;}
   .mark-stage .mark g > path{opacity:1;}
   html{scroll-behavior:auto;}
@@ -326,8 +326,8 @@ html[lang="ar"] h2{line-height:1.55;}
 .sec-head p{margin-block-start:.7rem;color:var(--muted);font-size:clamp(.95rem,1.5vw,1.03rem);}
 
 .cards{display:grid;gap:clamp(.9rem,2vw,1.3rem);}
-@media(min-width:640px){.cards.c2,.cards.c4{grid-template-columns:repeat(2,1fr);}}
-@media(min-width:900px){
+@@media(min-width:640px){.cards.c2,.cards.c4{grid-template-columns:repeat(2,1fr);}}
+@@media(min-width:900px){
   .cards.c3{grid-template-columns:repeat(3,1fr);}
   .cards.c4{grid-template-columns:repeat(4,1fr);}
 }
@@ -355,7 +355,7 @@ html[lang="ar"] h2{line-height:1.55;}
 
 /* product / Laserburn */
 .lb{display:grid;gap:clamp(1.5rem,4vw,2.5rem);align-items:center;}
-@media(min-width:900px){.lb{grid-template-columns:1.1fr .9fr;}}
+@@media(min-width:900px){.lb{grid-template-columns:1.1fr .9fr;}}
 .lb-list{display:grid;gap:.85rem;}
 .lb-list li{display:flex;gap:.75rem;align-items:flex-start;list-style:none;color:var(--muted);font-size:.94rem;}
 .lb-list svg{width:19px;height:19px;color:var(--green);flex:0 0 auto;margin-block-start:.25rem;}
@@ -416,7 +416,7 @@ html[lang="ar"] .mock-bar .t{letter-spacing:.12em !important;}
   color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,5vw,3rem);
   display:grid;gap:2rem;color-scheme:dark;}
 [data-theme="dark"] .cta-band{background:linear-gradient(120deg,#0E1830,#182B57 62%,#1B2F63);}
-@media(min-width:900px){.cta-band{grid-template-columns:1fr 1fr;align-items:start;}}
+@@media(min-width:900px){.cta-band{grid-template-columns:1fr 1fr;align-items:start;}}
 .cta-band h2{color:#fff;}
 .cta-band h2 em{color:#FFB067;}
 .cta-band p{color:#C6D6F0;margin-block-start:.8rem;}
@@ -464,7 +464,7 @@ html[dir="rtl"] .field select{background-position:left .9rem center;}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#FF9E9E;}
 .field.invalid .err{display:block;}
 .grid2{display:grid;gap:.85rem;}
-@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr;}}
+@@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr;}}
 .form .btn{width:100%;min-height:50px;}
 .form .btn:disabled{opacity:.6;cursor:wait;transform:none;}
 .form-note{font-size:.76rem;color:#A8BCDD;}
@@ -478,7 +478,7 @@ html[dir="rtl"] .field select{background-position:left .9rem center;}
 /* footer */
 footer{border-block-start:1px solid var(--border);padding-block:2.5rem;background:var(--surface);}
 .foot-grid{display:grid;gap:1.5rem;}
-@media(min-width:760px){.foot-grid{grid-template-columns:1.6fr 1fr;}}
+@@media(min-width:760px){.foot-grid{grid-template-columns:1.6fr 1fr;}}
 footer h3{font-size:.82rem;font-weight:800;color:var(--ink);margin-block-end:.7rem;}
 footer a,footer p{font-size:.86rem;color:var(--muted);}
 .foot-grid nav a{display:block;padding-block:.28rem;}
@@ -952,11 +952,14 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
         </div>
       </div>
 
-      <form class="form" id="leadForm" novalidate method="post" autocomplete="on">
+      <form class="form" id="leadForm" novalidate method="post" action="{{ url('/leads') }}" autocomplete="on">
+        @csrf
+        <input type="hidden" name="lang" id="formLang" value="ar">
+        <input type="hidden" name="source" value="octomakes.com">
         <!-- Honeypot: looks like a real CR field to bots. Do not remove. -->
         <div class="hp" aria-hidden="true">
-          <label for="org_cr">Organization CR / السجل التجاري</label>
-          <input id="org_cr" name="org_cr" type="text" tabindex="-1" autocomplete="off">
+          <label for="hp_url">Website</label>
+          <input id="hp_url" name="hp_url" type="text" tabindex="-1" autocomplete="off">
         </div>
         <input type="hidden" name="_t" id="formTs" value="">
 
@@ -1003,7 +1006,10 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
         </div>
         <button class="btn btn-onbrand" type="submit" data-i18n="form.submit"></button>
         <p class="form-note" data-i18n="form.note"></p>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-status{{ session('lead_ok') ? ' show' : '' }}" id="formStatus" role="status" aria-live="polite">{{ session('lead_ok') }}</p>
+        @error('name')<p class="form-status show fail">{{ $message }}</p>@enderror
+        @error('email')<p class="form-status show fail">{{ $message }}</p>@enderror
+        @error('phone')<p class="form-status show fail">{{ $message }}</p>@enderror
       </form>
     </div>
   </div>
@@ -1036,23 +1042,6 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
 </footer>
 
 <script>
-const CONTACT_EMAIL = 'info@octomakes.com';
-
-async function insertLead(payload){
-  const res = await fetch('/leads', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  });
-  if(!res.ok){
-    const detail = await res.text().catch(()=> '');
-    throw new Error(res.status + ' ' + detail);
-  }
-}
-
 /* ═══════════════════════════════════════════════════════════════
    ALL COPY LIVES HERE. Edit text in this object only.
    ═══════════════════════════════════════════════════════════════ */
@@ -1267,6 +1256,8 @@ function applyLang(lang){
   const u = new URL(location); u.searchParams.set('lang', lang);
   history.replaceState(null,'',u);
   store.set('lang', lang);
+  const langInput = document.getElementById('formLang');
+  if(langInput) langInput.value = lang;
 }
 const urlLang = new URL(location).searchParams.get('lang');
 applyLang(['ar','en'].includes(urlLang) ? urlLang : (store.get('lang') || 'ar'));
@@ -1358,70 +1349,18 @@ function showStatus(ok){
   statusEl.classList.toggle('fail', !ok);
   statusEl.classList.add('show');
 }
-function mailtoFallback(payload){
-  const topic = form.querySelector('#f-topic option:checked');
-  const lines = [
-    payload.name,
-    payload.organisation,
-    payload.email,
-    payload.phone,
-    topic ? topic.textContent : payload.topic,
-    payload.message
-  ].filter(Boolean);
-  const subject = encodeURIComponent(root.lang === 'ar' ? 'طلب عرض سعر — أوكتوميك' : 'Quote request — Octomake');
-  const body = encodeURIComponent(lines.join('\n'));
-  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
-}
 Object.keys(rules).forEach(id=>{
   const el = document.getElementById(id);
   el.addEventListener('blur', ()=> validateField(id));
   el.addEventListener('input', ()=>{ if(el.closest('.field').classList.contains('invalid')) validateField(id); });
 });
-form.addEventListener('submit', async e=>{
-  e.preventDefault();
-  const allOk = Object.keys(rules).map(validateField).every(Boolean);
+form.addEventListener('submit', e=>{
   statusEl.classList.remove('show','fail');
-  if(!allOk){ form.querySelector('.field.invalid input').focus(); return; }
-
-  const fieldVal = id => (document.getElementById(id).value || '').trim();
-  const honeypot = fieldVal('org_cr');
-  const started = parseInt(formTs && formTs.value, 10) || 0;
-  const tooFast = started && (Date.now() - started < 1200);
-  if(honeypot || tooFast){
-    showStatus(true);
-    form.reset();
-    if(formTs) formTs.value = String(Date.now());
-    return;
-  }
-
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const originalLabel = submitBtn.textContent;
-  submitBtn.disabled = true;
-  submitBtn.textContent = COPY[root.lang]['form.sending'];
-
-  const payload = {
-    name: fieldVal('f-name'),
-    organisation: fieldVal('f-org'),
-    email: fieldVal('f-email'),
-    phone: fieldVal('f-phone'),
-    topic: document.getElementById('f-topic').value,
-    message: fieldVal('f-msg'),
-    lang: root.lang,
-    source: 'octomakes.com'
-  };
-
-  try{
-    await insertLead(payload);
-    showStatus(true);
-    form.reset();
-    if(formTs) formTs.value = String(Date.now());
-  }catch(err){
-    console.error('Lead submission failed:', err);
-    mailtoFallback(payload);
-    showStatus(false);
-  }finally{
-    submitBtn.disabled = false;
-    submitBtn.textContent = originalLabel;
+  const allOk = Object.keys(rules).map(validateField).every(Boolean);
+  if(!allOk){
+    e.preventDefault();
+    const bad = form.querySelector('.field.invalid input');
+    if(bad) bad.focus();
   }
 });
 

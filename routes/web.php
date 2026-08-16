@@ -1,21 +1,21 @@
 <?php
 
+use App\Http\Controllers\InboxController;
 use App\Http\Controllers\LeadController;
-use App\Models\Lead;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return response()->file(public_path('home.html'));
-});
+Route::view('/', 'home');
 
-Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:8,1');
+Route::post('/leads', [LeadController::class, 'store'])
+    ->middleware('throttle:leads')
+    ->name('leads.store');
 
-Route::get('/inbox', function (Request $request) {
-    $key = (string) config('app.inbox_key');
-    abort_if($key === '' || $request->query('k') !== $key, 404);
+Route::get('/inbox/login', [InboxController::class, 'login'])->name('inbox.login');
+Route::post('/inbox/login', [InboxController::class, 'authenticate'])
+    ->middleware('throttle:login')
+    ->name('inbox.authenticate');
 
-    return view('inbox', [
-        'leads' => Lead::query()->latest()->get(),
-    ]);
+Route::middleware('inbox')->group(function () {
+    Route::get('/inbox', [InboxController::class, 'index'])->name('inbox');
+    Route::post('/inbox/logout', [InboxController::class, 'logout'])->name('inbox.logout');
 });

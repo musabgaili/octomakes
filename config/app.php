@@ -125,4 +125,6 @@ return [
 
     'inbox_key' => env('INBOX_KEY'),
 
+    'inbox_password' => env('INBOX_PASSWORD'),
+
 ];
