@@ -1036,47 +1036,15 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
 </footer>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   SUPABASE — paste Project URL + publishable key (sb_publishable_…).
-   Legacy anon JWT still works. Vanilla fetch, no SDK.
-
-   SQL (once, in the SQL editor):
-
-     create table if not exists public.leads (
-       id uuid primary key default gen_random_uuid(),
-       name text not null,
-       organisation text,
-       email text not null,
-       phone text not null,
-       topic text,
-       message text,
-       lang text,
-       source text,
-       created_at timestamptz default now()
-     );
-     alter table public.leads enable row level security;
-     drop policy if exists "public insert leads" on public.leads;
-     create policy "public insert leads" on public.leads
-       for insert to anon with check (true);
-   ═══════════════════════════════════════════════════════════════ */
 const CONTACT_EMAIL = 'info@octomakes.com';
-const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
-const supabaseReady = SUPABASE_URL.startsWith('https://') && SUPABASE_KEY.length > 20 && !SUPABASE_KEY.includes('YOUR_');
 
 async function insertLead(payload){
-  const headers = {
-    'apikey': SUPABASE_KEY,
-    'Content-Type': 'application/json',
-    'Prefer': 'return=minimal'
-  };
-  // legacy anon keys are JWTs and still need Bearer; new sb_publishable_ keys are not
-  if(SUPABASE_KEY.split('.').length === 3){
-    headers.Authorization = 'Bearer ' + SUPABASE_KEY;
-  }
-  const res = await fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/leads', {
+  const res = await fetch('/leads', {
     method: 'POST',
-    headers,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
     body: JSON.stringify(payload)
   });
   if(!res.ok){
@@ -1443,16 +1411,13 @@ form.addEventListener('submit', async e=>{
   };
 
   try{
-    if(supabaseReady){
-      await insertLead(payload);
-    }else{
-      mailtoFallback(payload);
-    }
+    await insertLead(payload);
     showStatus(true);
     form.reset();
     if(formTs) formTs.value = String(Date.now());
   }catch(err){
     console.error('Lead submission failed:', err);
+    mailtoFallback(payload);
     showStatus(false);
   }finally{
     submitBtn.disabled = false;
