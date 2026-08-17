@@ -668,59 +668,40 @@
       color: var(--dim);
     }
 
-    /* animated mark */
+    /* hero machine */
     .mark-stage {
       position: relative;
       display: grid;
       place-items: center;
-      aspect-ratio: 1;
-      max-width: min(430px, 80vw);
+      max-width: min(540px, 92vw);
       margin-inline: auto;
       width: 100%;
     }
 
     .mark-stage .halo {
       position: absolute;
-      inset: 6%;
+      inset: 12% 8%;
       border-radius: 50%;
       background: radial-gradient(circle, var(--halo), transparent 62%);
-      filter: blur(26px);
+      filter: blur(28px);
     }
 
-    .mark-stage .ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed var(--border);
-    }
-
-    .mark-stage .ring:nth-of-type(3) {
-      inset: 11%;
-    }
-
-    .mark-stage .mark {
+    .mark-stage .hero-machine {
       position: relative;
-      width: 64%;
+      width: 100%;
+      height: auto;
+      animation: bladeIn .7s cubic-bezier(.2, .75, .3, 1) both;
+      filter: drop-shadow(0 22px 28px rgba(15, 23, 42, .16));
     }
 
-    .mark-stage .mark g>path {
-      opacity: 0;
-      transform-origin: 50% 50%;
-      animation: bladeIn .7s cubic-bezier(.2, .75, .3, 1) forwards;
-    }
-
-    .mark-stage .mark .blade-b>path {
-      animation-delay: .15s;
-    }
-
-    .mark-stage .mark .blade-a>path {
-      animation-delay: .35s;
+    [data-theme="dark"] .mark-stage .hero-machine {
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .5));
     }
 
     @keyframes bladeIn {
       from {
         opacity: 0;
-        transform: scale(.82) rotate(-16deg);
+        transform: scale(.92) translateY(12px);
       }
 
       to {
@@ -770,8 +751,9 @@
         transition: none !important;
       }
 
-      .mark-stage .mark g>path {
+      .mark-stage .hero-machine {
         opacity: 1;
+        transform: none;
       }
 
       html {
@@ -994,21 +976,21 @@
     }
 
     /* product photo — Octomake laser machine */
+    /* Laserburn UI screenshot */
     .lb-shot {
       margin: 0;
-      background: transparent;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0D1524;
+      box-shadow: var(--shadow-md);
     }
 
     .lb-shot img {
       display: block;
       width: 100%;
       height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 22px 28px rgba(15, 23, 42, .16));
-    }
-
-    [data-theme="dark"] .lb-shot img {
-      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .5));
+      object-fit: cover;
     }
 
     @media(min-width:900px) {
@@ -1714,11 +1696,9 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
           </div>
         </div>
 
-        <div class="mark-stage" aria-hidden="true">
-          <span class="halo"></span><span class="ring"></span><span class="ring"></span>
-          <svg class="mark">
-            <use href="#mark"></use>
-          </svg>
+        <div class="mark-stage">
+          <span class="halo" aria-hidden="true"></span>
+          <img class="hero-machine" src="public/assets/images/octo_machine_transparent.png" width="1600" height="1198" alt="آلة أوكتوميك للقطع بالليزر" decoding="async">
         </div>
       </div>
     </section>
@@ -1836,7 +1816,7 @@ l874 3 252 1510 c139 831 252 1531 253 1558 0 26 5 47 10 47 6 0 10 27 10 60
           </ul>
 
           <figure class="lb-shot">
-            <img src="public/assets/images/octo_machine_transparent.png" width="1600" height="1198" alt="آلة أوكتوميك للقطع بالليزر" decoding="async">
+            <img src="public/assets/images/octo_software.jpeg" width="1571" height="788" alt="واجهة Laserburn" decoding="async">
           </figure>
         </div>
 

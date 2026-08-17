@@ -190,9 +190,9 @@ html[lang="ar"] *{letter-spacing:0 !important;text-transform:none !important;}
 .hdr-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem;height:64px;}
 .brand{display:flex;align-items:center;gap:.55rem;min-width:0;justify-self:start;}
 .brand-mark{width:34px;height:34px;flex:0 0 auto;object-fit:contain;display:block;}
-.brand-mark.dark,.mark-hero.dark{display:none;}
-[data-theme="dark"] .brand-mark.light,[data-theme="dark"] .mark-hero.light{display:none;}
-[data-theme="dark"] .brand-mark.dark,[data-theme="dark"] .mark-hero.dark{display:block;}
+.brand-mark.dark{display:none;}
+[data-theme="dark"] .brand-mark.light{display:none;}
+[data-theme="dark"] .brand-mark.dark{display:block;}
 .brand .wm{font-family:var(--font-latin);font-weight:800;font-size:clamp(.95rem,3.8vw,1.15rem);
   letter-spacing:.2px;line-height:1;white-space:nowrap;
   direction:ltr;unicode-bidi:isolate;} /* keep OCTO|MAKE in Latin order inside RTL */
@@ -283,18 +283,18 @@ h1 em{font-style:normal;color:var(--orange-text);}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-block-start:1.8rem;}
 .hero-note{margin-block-start:1.1rem;font-size:.83rem;color:var(--dim);}
 
-/* animated mark */
+/* hero machine */
 .mark-stage{position:relative;display:grid;place-items:center;
-  aspect-ratio:1;max-width:min(430px,80vw);margin-inline:auto;width:100%;}
-.mark-stage .halo{position:absolute;inset:6%;border-radius:50%;
+  max-width:min(540px,92vw);margin-inline:auto;width:100%;}
+.mark-stage .halo{position:absolute;inset:12% 8%;border-radius:50%;
   background:radial-gradient(circle, var(--halo), transparent 62%);
-  filter:blur(26px);}
-.mark-stage .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--border);}
-.mark-stage .ring:nth-of-type(3){inset:11%;}
-.mark-stage .mark{position:relative;width:64%;height:auto;grid-area:1 / 1;justify-self:center;
-  animation:bladeIn .7s cubic-bezier(.2,.75,.3,1) both;}
+  filter:blur(28px);}
+.mark-stage .hero-machine{position:relative;width:100%;height:auto;
+  animation:bladeIn .7s cubic-bezier(.2,.75,.3,1) both;
+  filter:drop-shadow(0 22px 28px rgba(15,23,42,.16));}
+[data-theme="dark"] .mark-stage .hero-machine{filter:drop-shadow(0 18px 32px rgba(0,0,0,.5));}
 @@keyframes bladeIn{
-  from{opacity:0;transform:scale(.82) rotate(-16deg);}
+  from{opacity:0;transform:scale(.92) translateY(12px);}
   to{opacity:1;transform:none;}
 }
 /* laser sweep: one slow pass, the only looping motion on the page */
@@ -306,7 +306,7 @@ h1 em{font-style:normal;color:var(--orange-text);}
 
 @@media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;}
-  .mark-stage .mark{opacity:1;transform:none;}
+  .mark-stage .hero-machine{opacity:1;transform:none;}
   html{scroll-behavior:auto;}
 }
 
@@ -363,11 +363,10 @@ html[lang="ar"] h2{line-height:1.55;}
 .lb-list svg{width:19px;height:19px;color:var(--green);flex:0 0 auto;margin-block-start:.25rem;}
 .lb-list b{color:var(--ink);font-weight:700;}
 
-/* product photo — Octomake laser machine */
-.lb-shot{margin:0;background:transparent;}
-.lb-shot img{display:block;width:100%;height:auto;object-fit:contain;
-  filter:drop-shadow(0 22px 28px rgba(15,23,42,.16));}
-[data-theme="dark"] .lb-shot img{filter:drop-shadow(0 18px 32px rgba(0,0,0,.5));}
+/* Laserburn UI screenshot */
+.lb-shot{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
+  background:#0D1524;box-shadow:var(--shadow-md);}
+.lb-shot img{display:block;width:100%;height:auto;object-fit:cover;}
 @@media(min-width:900px){html[dir="rtl"] .lb-shot{margin-inline-end:1.1rem;}}
 
 /* tiers */
@@ -550,10 +549,9 @@ html[dir="rtl"] .flip{transform:scaleX(-1);}
       </div>
     </div>
 
-    <div class="mark-stage" aria-hidden="true">
-      <span class="halo"></span><span class="ring"></span><span class="ring"></span>
-      <img class="mark mark-hero light" src="{{ asset('assets/octomake-mark.svg') }}" alt="">
-      <img class="mark mark-hero dark" src="{{ asset('assets/octomake-mark-reverse.svg') }}" alt="">
+    <div class="mark-stage">
+      <span class="halo" aria-hidden="true"></span>
+      <img class="hero-machine" src="{{ asset('assets/images/octo_machine_transparent.png') }}" width="1600" height="1198" alt="آلة أوكتوميك للقطع بالليزر" decoding="async">
     </div>
   </div>
 </section>
@@ -641,7 +639,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1);}
       </ul>
 
       <figure class="lb-shot">
-        <img src="{{ asset('assets/images/octo_machine_transparent.png') }}" width="1600" height="1198" alt="آلة أوكتوميك للقطع بالليزر" decoding="async">
+        <img src="{{ asset('assets/images/octo_software.jpeg') }}" width="1571" height="788" alt="واجهة Laserburn" decoding="async">
       </figure>
     </div>
 
