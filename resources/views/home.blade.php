@@ -363,27 +363,12 @@ html[lang="ar"] h2{line-height:1.55;}
 .lb-list svg{width:19px;height:19px;color:var(--green);flex:0 0 auto;margin-block-start:.25rem;}
 .lb-list b{color:var(--ink);font-weight:700;}
 
-/* app mock — pure CSS, no image asset needed */
-.mock{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
-  background:#0D1524;box-shadow:var(--shadow-md);}
-.mock-bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;background:#131E33;
-  border-block-end:1px solid #1E2C48;}
-.mock-bar i{width:9px;height:9px;border-radius:50%;background:#33425F;display:block;}
-.mock-bar .t{margin-inline-start:auto;font-family:var(--font-latin);font-size:.6rem;
-  letter-spacing:.12em;color:#5C7099;}
-html[lang="ar"] .mock-bar .t{letter-spacing:.12em !important;}
-.mock-body{position:relative;aspect-ratio:16/10;
-  background-image:linear-gradient(#182642 1px,transparent 1px),linear-gradient(90deg,#182642 1px,transparent 1px);
-  background-size:26px 26px;}
-.mock-body .art{position:absolute;inset:18% 16%;border:2px solid #4E7BD4;border-radius:10px;}
-.mock-body .art::after{content:"";position:absolute;inset:22%;border:1px solid #26385C;}
-.mock-body .hexpath{position:absolute;inset-block-start:38%;inset-inline-start:36%;
-  width:28%;aspect-ratio:1;border:2px solid var(--orange);
-  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);}
-.mock-body .head{position:absolute;inset-block-start:44%;inset-inline-start:62%;width:14px;height:14px;
-  border-radius:50%;background:#FFD9B0;box-shadow:0 0 16px 6px rgba(249,115,22,.75);}
-.mock-foot{display:flex;gap:.4rem;padding:.6rem .8rem;background:#101A2D;border-block-start:1px solid #1E2C48;}
-.mock-foot span{height:6px;border-radius:3px;background:#22314F;}
+/* product photo — Octomake laser machine */
+.lb-shot{margin:0;background:transparent;}
+.lb-shot img{display:block;width:100%;height:auto;object-fit:contain;
+  filter:drop-shadow(0 22px 28px rgba(15,23,42,.16));}
+[data-theme="dark"] .lb-shot img{filter:drop-shadow(0 18px 32px rgba(0,0,0,.5));}
+@@media(min-width:900px){html[dir="rtl"] .lb-shot{margin-inline-end:1.1rem;}}
 
 /* tiers */
 .tier{position:relative;text-align:center;}
@@ -655,15 +640,9 @@ html[dir="rtl"] .flip{transform:scaleX(-1);}
           stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="lb.f4"></span></li>
       </ul>
 
-      <!-- CSS-only interface mock. Replace with a real screenshot when available:
-           ASSET NEEDED — Laserburn UI screenshot, 1600×1000, PNG -->
-      <div class="mock" role="img" aria-label="Laserburn interface preview">
-        <div class="mock-bar"><i></i><i></i><i></i><span class="t">LASERBURN</span></div>
-        <div class="mock-body"><span class="art"></span><span class="hexpath"></span><span class="head"></span></div>
-        <div class="mock-foot">
-          <span style="width:22%"></span><span style="width:14%"></span><span style="width:30%"></span>
-        </div>
-      </div>
+      <figure class="lb-shot">
+        <img src="{{ asset('assets/images/octo_machine_transparent.png') }}" width="1600" height="1198" alt="آلة أوكتوميك للقطع بالليزر" decoding="async">
+      </figure>
     </div>
 
     <div class="cards c3" style="margin-block-start:clamp(1.8rem,4vw,2.6rem)">
